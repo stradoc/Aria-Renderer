@@ -18,6 +18,16 @@ float edge(Vector2 A, Vector2 B, Vector2 P)
   return (ab.x * ap.y) - (ab.y * ap.x);
 }
 
+Vector3 normalizeVector(Vector3 A)
+{
+  Vector3 result;
+  float magnitude = std::sqrt(A.x * A.x + A.y * A.y + A.z * A.z);
+  result.x        = A.x / magnitude;
+  result.y        = A.y / magnitude;
+  result.z        = A.z / magnitude;
+  return result;
+}
+
 char decideChar(const Vector3 &position)
 {
   std::string_view shades = "@$%#+=-:. ";
