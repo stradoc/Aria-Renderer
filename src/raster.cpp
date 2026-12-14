@@ -10,12 +10,22 @@
 // cross product
 // A -> starting point for both vectors
 // B -> first endpoint
-// C -> second endpoint
+// P  -> second endpoint
 float edge(Vector2 A, Vector2 B, Vector2 P)
 {
   Vector2 ab {(B.x - A.x), (B.y - A.y)};
   Vector2 ap {(P.x - A.x), (P.y - A.y)};
   return (ab.x * ap.y) - (ab.y * ap.x);
+}
+
+// read left to right A x B
+Vector3 cross(Vector3 A, Vector3 B)
+{
+  Vector3 result;
+  result.x = (A.y * B.z) - (B.y * A.z);
+  result.y = -((A.x * B.z) - (B.x * A.z));
+  result.z = (A.x * B.y) - (A.y * B.x);
+  return result;
 }
 
 Vector3 normalizeVector(Vector3 A)
