@@ -24,6 +24,11 @@ inline Vector3 cross(Vector3 A, Vector3 B)
   return result;
 }
 
+inline float dot(Vector3 A, Vector3 B)
+{
+  return (A.x * B.x + A.y * B.y + A.z * B.z);
+}
+
 inline Vector3 normalizeVector(Vector3 A)
 {
   Vector3 result;
