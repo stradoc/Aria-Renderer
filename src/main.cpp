@@ -1,3 +1,7 @@
+// next step: z-buffer
+// afterwards: camera
+// afterwards: SDL3 refactor & cleanup
+
 #include <chrono>
 #include <cmath>
 #include <cstdlib>
