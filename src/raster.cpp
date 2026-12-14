@@ -34,16 +34,19 @@ char decideChar(const Vector3 &position)
 
 void fillTriangle(Grid &grid, Vector2 A, Vector2 B, Vector2 C, char ch)
 {
+  // make a square so we can conduct the edge test
   int minX = static_cast<int>(std::floor(std::min({A.x, B.x, C.x})));
   int maxX = static_cast<int>(std::ceil(std::max({A.x, B.x, C.x})));
   int minY = static_cast<int>(std::floor(std::min({A.y, B.y, C.y})));
   int maxY = static_cast<int>(std::ceil(std::max({A.y, B.y, C.y})));
 
+  // so we dont accidentally grab something outside the screen grid
   minX = std::clamp(minX, 0, static_cast<int>(grid[0].size()));
   maxX = std::clamp(maxX, 0, static_cast<int>(grid[0].size()));
   minY = std::clamp(minY, 0, static_cast<int>(grid.size()));
   maxY = std::clamp(maxY, 0, static_cast<int>(grid.size()));
 
+  // iterate and do the edge test
   for (int i = minY; i < maxY; i++)
   {
     for (int j = minX; j < maxX; j++)
