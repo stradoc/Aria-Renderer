@@ -26,12 +26,6 @@ char decideChar(const Vector3 &position)
   return shades[index];
 }
 
-// make a square of the triangle's projected min and max points
-// then make sure they're clamped with the screen's size, that way you never try
-// and access something outside of the screen grid loop through every point on
-// the square and perform the cross product, if the signs match, the pixel is
-// inside the triangle if it passes, put a character in the grid
-
 void fillTriangle(Grid &grid, Vector2 A, Vector2 B, Vector2 C, char ch)
 {
   // make a square so we can conduct the edge test
