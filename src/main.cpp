@@ -6,6 +6,7 @@
 #include <vector>
 
 // project includes
+#include "camera.h"
 #include "framebuffer.h"
 #include "mesh.h"
 #include "raster.h"
@@ -13,39 +14,17 @@
 #include "vector_math.h"
 
 // global vars
-constexpr int ver   = 60;
-constexpr int hor   = 120;
+constexpr int ver   = 120;
+constexpr int hor   = 240;
 constexpr int focal = 60;
 
-// lighting
+// lighting and position
 Vector3 sunDirection = normalize({1, 1, -1});
-
-// angles for rotation
-float A {};
-float B {};
-float C {};
-
-float rotateX_xyz(Vector3 point)
-{
-  return (
-      point.x * cos(B) * cos(C) +
-      point.y * (sin(A) * sin(B) * cos(C) + cos(A) * sin(C)) +
-      point.z * (sin(A) * sin(C) - cos(A) * sin(B) * cos(C)));
-}
-
-float rotateY_xyz(Vector3 point)
-{
-  return (
-      -point.x * cos(B) * sin(C) + // SIN(C) SHOULD BE SECOND
-      point.y * (cos(A) * cos(C) - sin(A) * sin(B) * sin(C)) +
-      point.z * (cos(A) * sin(B) * sin(C) + sin(A) * cos(C)));
-}
-
-float rotateZ_xyz(Vector3 point)
-{
-  return (
-      point.x * sin(B) - point.y * sin(A) * cos(B) + point.z * cos(A) * cos(B));
-}
+Transform transform  = {
+    0,
+    0,
+    20,
+};
 
 int main()
 {
@@ -67,8 +46,12 @@ int main()
   // game loop
   while (running)
   {
+    transform.rotation.x += 0.02f;
+    transform.rotation.y += 0.02f;
+    transform.rotation.z += 0.02f;
+
     clearGrid(map);
-    renderMesh(*mesh, sunDirection, map, 100, 20, hor, ver);
+    renderMesh(*mesh, sunDirection, map, 100, transform, hor, ver);
 
     if (auto input = readInput())
     {

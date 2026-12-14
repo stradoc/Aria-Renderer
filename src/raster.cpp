@@ -61,7 +61,7 @@ void fillTriangle(Grid &grid, Vector2 A, Vector2 B, Vector2 C, char ch)
 
 void renderMesh(
     const Mesh &mesh, const Vector3 &light, Grid &map, float focal,
-    float distance, int screenWidth, int screenHeight)
+    Transform transform, int screenWidth, int screenHeight)
 {
   // store the projected and transformed points, cause rasterizer uses projected
   std::vector<std::optional<Vector2>> projectedPoints(mesh.verticies.size());
@@ -71,7 +71,16 @@ void renderMesh(
   {
     // copy and transform logic
     Vector3 v = mesh.verticies[i];
-    v.z += distance;
+    // shorter name for readability
+    const Vector3 &r = transform.rotation;
+
+    // do it all at once, cause the calculations rely on the previous
+    float newX = rotateX_xyz(v, r.x, r.y, r.z);
+    float newY = rotateY_xyz(v, r.x, r.y, r.z);
+    float newZ = rotateZ_xyz(v, r.x, r.y);
+
+    v = {newX, newY, newZ};
+    v = v + transform.position;
 
     // storing logic
     transformedPoints[i] = v;
