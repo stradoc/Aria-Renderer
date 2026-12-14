@@ -17,9 +17,8 @@ constexpr int ver   = 60;
 constexpr int hor   = 120;
 constexpr int focal = 60;
 
-// cube
-constexpr int cubeWidth {20};
-constexpr int distanceFromCam {100};
+// lighting
+Vector3 sunDirection = normalizeVector({1, 1, -1});
 
 // angles for rotation
 float A {};
