@@ -18,7 +18,7 @@ constexpr int hor   = 120;
 constexpr int focal = 60;
 
 // lighting
-Vector3 sunDirection = normalizeVector({1, 1, -1});
+Vector3 sunDirection = normalize({1, 1, -1});
 
 // angles for rotation
 float A {};

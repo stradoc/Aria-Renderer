@@ -4,7 +4,6 @@
 #include "vector_math.h"
 
 float edge(Vector2 A, Vector2 B, Vector2 P);
-Vector3 normalizeVector(Vector3 A);
 char decideChar(const Vector3 &position);
 void fillTriangle(Grid &grid, Vector2 A, Vector2 B, Vector2 C, char ch);
 void renderMesh(
