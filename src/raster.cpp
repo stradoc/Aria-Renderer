@@ -18,11 +18,13 @@ float edge(Vector2 A, Vector2 B, Vector2 P)
   return (ab.x * ap.y) - (ab.y * ap.x);
 }
 
-char decideChar(const Vector3 &position)
+char decideChar(const float brightness)
 {
-  std::string_view shades = "@$%#+=-:. ";
-  int index               = static_cast<int>(position.z / 5);
-  index = std::clamp(index, 0, static_cast<int>(shades.size()) - 1);
+  // darkest is 0, brightest is 1
+  std::string_view shades = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/"
+                            "tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+  int count               = shades.size();
+  int index               = std::lround(brightness * (count - 1));
   return shades[index];
 }
 
@@ -58,22 +60,35 @@ void fillTriangle(Grid &grid, Vector2 A, Vector2 B, Vector2 C, char ch)
 }
 
 void renderMesh(
-    const Mesh &mesh, Grid &map, float focal, float distance, int screenWidth,
-    int screenHeight)
+    const Mesh &mesh, const Vector3 &light, Grid &map, float focal,
+    float distance, int screenWidth, int screenHeight)
 {
-  // store the projected points, cause the rasterizer uses projected
+  // store the projected and transformed points, cause rasterizer uses projected
   std::vector<std::optional<Vector2>> projectedPoints(mesh.verticies.size());
+  std::vector<Vector3> transformedPoints(mesh.verticies.size());
 
   for (size_t i = 0; i < mesh.verticies.size(); i++)
   {
+    // copy and transform logic
     Vector3 v = mesh.verticies[i];
     v.z += distance;
-    projectedPoints[i] = project(v, focal, screenWidth, screenHeight);
+
+    // storing logic
+    transformedPoints[i] = v;
+    projectedPoints[i]   = project(v, focal, screenWidth, screenHeight);
   }
+
   // read faces and rasterize
   for (size_t f = 0; f < mesh.faces.size(); f++)
   {
     const auto &face = mesh.faces[f];
+    Vector3 A        = transformedPoints[face.v0];
+    Vector3 B        = transformedPoints[face.v1];
+    Vector3 C        = transformedPoints[face.v2];
+    Vector3 N        = normalize(cross(A - B, C - B));
+
+    // 0.1f is for ambient light, 0.9f scales the rest of it to 0.9
+    float brightness = 0.1f + 0.9f * std::clamp(dot(N, light), 0.0f, 1.0f);
 
     auto pA = projectedPoints[face.v0];
     auto pB = projectedPoints[face.v1];
@@ -85,6 +100,6 @@ void renderMesh(
     if (edge(*pA, *pB, *pC) <= 0)
       continue;
 
-    fillTriangle(map, *pA, *pB, *pC, '#');
+    fillTriangle(map, *pA, *pB, *pC, decideChar(brightness));
   }
 }

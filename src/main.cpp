@@ -68,7 +68,7 @@ int main()
   while (running)
   {
     clearGrid(map);
-    renderMesh(*mesh, map, 100, 20, hor, ver);
+    renderMesh(*mesh, sunDirection, map, 100, 20, hor, ver);
 
     if (auto input = readInput())
     {

@@ -8,6 +8,26 @@ struct Vector3
     float z;
 };
 
+inline Vector3 operator-(Vector3 a, Vector3 b)
+{
+  return {a.x - b.x, a.y - b.y, a.z - b.z};
+}
+
+inline Vector3 operator+(Vector3 a, Vector3 b)
+{
+  return {a.x + b.x, a.y + b.y, a.z + b.z};
+}
+
+inline Vector3 operator*(Vector3 a, float b)
+{
+  return {a.x * b, a.y * b, a.z * b};
+}
+
+inline Vector3 operator/(Vector3 a, float b)
+{
+  return {a.x / b, a.y / b, a.z / b};
+}
+
 struct Vector2
 {
     float x;
@@ -29,7 +49,7 @@ inline float dot(Vector3 A, Vector3 B)
   return (A.x * B.x + A.y * B.y + A.z * B.z);
 }
 
-inline Vector3 normalizeVector(Vector3 A)
+inline Vector3 normalize(Vector3 A)
 {
   Vector3 result;
   float magnitude = std::sqrt(A.x * A.x + A.y * A.y + A.z * A.z);
