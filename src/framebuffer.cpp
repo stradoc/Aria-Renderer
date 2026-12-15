@@ -1,33 +1,37 @@
 #include "framebuffer.h"
 #include <algorithm>
 #include <iostream>
+#include <limits>
 
-void clearGrid(Grid &grid)
+Framebuffer makeFramebuffer(int width, int height)
 {
-  for (auto &row : grid)
-  {
-    std::ranges::fill(row, ' ');
-  }
+  Framebuffer fb;
+  fb.chars.width  = width;
+  fb.chars.height = height;
+  fb.depth.width  = width;
+  fb.depth.height = height;
+  fb.chars.cells.assign(width * height, ' ');
+  fb.depth.cells.assign(width * height, std::numeric_limits<float>::infinity());
+  return fb;
 }
 
-void setCell(Grid &grid, int x, int y, char ch)
+void clearFramebuffer(Framebuffer &fb)
 {
-  grid[y][x] = ch;
+  std::ranges::fill(fb.chars.cells, ' ');
 }
 
-void pushFrameBuffer(const Grid &grid)
+void pushFramebuffer(const Framebuffer &fb)
 {
   // render the frame
-  Frame frameBuffer = "\x1b[H";
-  for (const auto &row : grid)
+  std::string frame = "\x1b[H";
+  for (int y {}; y < fb.chars.height; y++)
   {
-    for (const auto cell : row)
+    for (int x {}; x < fb.chars.width; x++)
     {
-      frameBuffer += cell;
+      frame += fb.chars[x, y];
     }
-    frameBuffer += '\n';
+    frame += '\n';
   }
-
   // output it
-  std::cout << frameBuffer << std::flush;
+  std::cout << frame << std::flush;
 }

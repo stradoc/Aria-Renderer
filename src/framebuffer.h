@@ -2,9 +2,28 @@
 #include <string>
 #include <vector>
 
-using Frame = std::string;
-using Grid  = std::vector<std::vector<char>>;
+template <typename T> struct Grid2D
+{
+    int width;
+    int height;
+    std::vector<T> cells;
 
-void clearGrid(Grid &grid);
-void setCell(Grid &grid, int x, int y, char ch);
-void pushFrameBuffer(const Grid &grid);
+    T &operator[](int x, int y)
+    {
+      return cells[y * width + x];
+    }
+
+    const T &operator[](int x, int y) const
+    {
+      return cells[y * width + x];
+    }
+};
+
+struct Framebuffer
+{
+    Grid2D<char> chars;
+    Grid2D<float> depth;
+};
+
+void clearGrid(Framebuffer &fb);
+void pushFrameBuffer(const Framebuffer &fb);
