@@ -26,5 +26,5 @@ struct Framebuffer
 };
 
 Framebuffer makeFramebuffer(int width, int height);
-void clearGrid(Framebuffer &fb);
-void pushFrameBuffer(const Framebuffer &fb);
+void clearFramebuffer(Framebuffer &fb);
+void pushFramebuffer(const Framebuffer &fb);

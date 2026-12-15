@@ -54,7 +54,7 @@ int main()
     transform.rotation.y += 0.02f;
     transform.rotation.z += 0.02f;
 
-    clearGrid(map);
+    clearFramebuffer(map);
     renderMesh(*mesh, sunDirection, focal, map, transform);
 
     if (auto input = readInput())
@@ -65,7 +65,7 @@ int main()
       }
     }
 
-    pushFrameBuffer(map);
+    pushFramebuffer(map);
     // keep it at 60fps
     std::this_thread::sleep_for(std::chrono::milliseconds(16));
   }
