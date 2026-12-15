@@ -20,20 +20,20 @@
 // global vars
 constexpr int ver   = 120;
 constexpr int hor   = 240;
-constexpr int focal = 60;
+constexpr int focal = 100;
 
 // lighting and position
-Vector3 sunDirection = normalize({1, 1, -1});
+Vector3 sunDirection = normalize({1, 0, -1});
 Transform transform  = {
     0,
     0,
-    20,
+    10,
 };
 
 int main()
 {
   Grid map(ver, std::vector<char>(hor, ' '));
-  auto mesh = loadObj("models/utah_teapot.obj");
+  auto mesh = loadObj("models/cube.obj");
   if (!mesh)
   {
     std::cerr << "couldn't load model\n";
@@ -55,7 +55,7 @@ int main()
     transform.rotation.z += 0.02f;
 
     clearGrid(map);
-    renderMesh(*mesh, sunDirection, map, 100, transform, hor, ver);
+    renderMesh(*mesh, sunDirection, map, focal, transform, hor, ver);
 
     if (auto input = readInput())
     {

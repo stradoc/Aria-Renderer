@@ -44,7 +44,13 @@ inline Vector3 cross(Vector3 A, Vector3 B)
   return result;
 }
 
-inline float dot(Vector3 A, Vector3 B)
+inline struct Grid2D
+{
+
+}
+
+inline float
+dot(Vector3 A, Vector3 B)
 {
   return (A.x * B.x + A.y * B.y + A.z * B.z);
 }
