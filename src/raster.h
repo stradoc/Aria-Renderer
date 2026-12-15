@@ -4,9 +4,9 @@
 #include "mesh.h"
 #include "vector_math.h"
 
-float edge(Vector2 A, Vector2 B, Vector2 P);
+float edge(Vector3 A, Vector3 B, Vector3 P);
 char decideChar(const Vector3 &position);
-void fillTriangle(Grid &grid, Vector2 A, Vector2 B, Vector2 C, char ch);
+void fillTriangle(Framebuffer &fb, Vector3 A, Vector3 B, Vector3 C, char ch);
 void renderMesh(
-    const Mesh &mesh, const Vector3 &light, Grid &map, float focal,
-    Transform transform, int screenWidth, int screenHeight);
+    const Mesh &mesh, const Vector3 &light, float focal, Framebuffer &fb,
+    Transform transform);

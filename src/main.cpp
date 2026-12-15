@@ -18,9 +18,9 @@
 #include "vector_math.h"
 
 // global vars
-constexpr int ver   = 120;
-constexpr int hor   = 240;
-constexpr int focal = 100;
+constexpr int screenWidth  = 240;
+constexpr int screenHeight = 120;
+constexpr int focal        = 100;
 
 // lighting and position
 Vector3 sunDirection = normalize({1, 0, -1});
@@ -32,8 +32,8 @@ Transform transform  = {
 
 int main()
 {
-  Grid map(ver, std::vector<char>(hor, ' '));
-  auto mesh = loadObj("models/cube.obj");
+  Framebuffer map = makeFramebuffer(screenWidth, screenHeight);
+  auto mesh       = loadObj("models/cube.obj");
   if (!mesh)
   {
     std::cerr << "couldn't load model\n";
@@ -55,7 +55,7 @@ int main()
     transform.rotation.z += 0.02f;
 
     clearGrid(map);
-    renderMesh(*mesh, sunDirection, map, focal, transform, hor, ver);
+    renderMesh(*mesh, sunDirection, focal, map, transform);
 
     if (auto input = readInput())
     {

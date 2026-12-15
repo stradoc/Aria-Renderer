@@ -25,5 +25,6 @@ struct Framebuffer
     Grid2D<float> depth;
 };
 
+Framebuffer makeFramebuffer(int width, int height);
 void clearGrid(Framebuffer &fb);
 void pushFrameBuffer(const Framebuffer &fb);

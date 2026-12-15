@@ -10,9 +10,10 @@
 // cross product
 // A -> starting point for both vectors
 // B -> first endpoint
-// P  -> second endpoint
-float edge(Vector2 A, Vector2 B, Vector2 P)
+// P -> second endpoint
+float edge(Vector3 A, Vector3 B, Vector3 P)
 {
+  // ignore Zs
   Vector2 ab {(B.x - A.x), (B.y - A.y)};
   Vector2 ap {(P.x - A.x), (P.y - A.y)};
   return (ab.x * ap.y) - (ab.y * ap.x);
@@ -28,7 +29,7 @@ char decideChar(const float brightness)
   return shades[index];
 }
 
-void fillTriangle(Grid &grid, Vector2 A, Vector2 B, Vector2 C, char ch)
+void fillTriangle(Framebuffer &fb, Vector3 A, Vector3 B, Vector3 C, char ch)
 {
   // make a square so we can conduct the edge test
   int minX = static_cast<int>(std::floor(std::min({A.x, B.x, C.x})));
@@ -37,34 +38,35 @@ void fillTriangle(Grid &grid, Vector2 A, Vector2 B, Vector2 C, char ch)
   int maxY = static_cast<int>(std::ceil(std::max({A.y, B.y, C.y})));
 
   // so we dont accidentally grab something outside the screen grid
-  minX = std::clamp(minX, 0, static_cast<int>(grid[0].size()));
-  maxX = std::clamp(maxX, 0, static_cast<int>(grid[0].size()));
-  minY = std::clamp(minY, 0, static_cast<int>(grid.size()));
-  maxY = std::clamp(maxY, 0, static_cast<int>(grid.size()));
+  minX = std::clamp(minX, 0, static_cast<int>(fb.chars.width));
+  maxX = std::clamp(maxX, 0, static_cast<int>(fb.chars.width));
+  minY = std::clamp(minY, 0, static_cast<int>(fb.chars.height));
+  maxY = std::clamp(maxY, 0, static_cast<int>(fb.chars.height));
 
   // iterate and do the edge test
-  for (int i = minY; i < maxY; i++)
+  for (int y = minY; y < maxY; y++)
   {
-    for (int j = minX; j < maxX; j++)
+    for (int x = minX; x < maxX; x++)
     {
-      Vector2 P {j + 0.5f, i + 0.5f};
+      Vector3 P {x + 0.5f, y + 0.5f, 0.0f};
       float e0 = edge(A, B, P);
       float e1 = edge(B, C, P);
       float e2 = edge(C, A, P);
       if ((e0 >= 0 && e1 >= 0 && e2 >= 0) || (e0 <= 0 && e1 <= 0 && e2 <= 0))
       {
-        grid[i][j] = ch;
+        fb.chars[x, y] = ch;
+        // DEPTH GOES HERE
       }
     }
   }
 }
 
 void renderMesh(
-    const Mesh &mesh, const Vector3 &light, Grid &map, float focal,
-    Transform transform, int screenWidth, int screenHeight)
+    const Mesh &mesh, const Vector3 &light, float focal, Framebuffer &fb,
+    Transform transform)
 {
   // store the projected and transformed points, cause rasterizer uses projected
-  std::vector<std::optional<Vector2>> projectedPoints(mesh.verticies.size());
+  std::vector<std::optional<Vector3>> projectedPoints(mesh.verticies.size());
   std::vector<Vector3> transformedPoints(mesh.verticies.size());
 
   for (size_t i = 0; i < mesh.verticies.size(); i++)
@@ -84,7 +86,7 @@ void renderMesh(
 
     // storing logic
     transformedPoints[i] = v;
-    projectedPoints[i]   = project(v, focal, screenWidth, screenHeight);
+    projectedPoints[i]   = project(v, focal, fb);
   }
 
   // read faces and rasterize
@@ -109,6 +111,6 @@ void renderMesh(
     if (edge(*pA, *pB, *pC) <= 0)
       continue;
 
-    fillTriangle(map, *pA, *pB, *pC, decideChar(brightness));
+    fillTriangle(fb, *pA, *pB, *pC, decideChar(brightness));
   }
 }
