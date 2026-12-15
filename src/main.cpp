@@ -33,7 +33,7 @@ Transform transform  = {
 int main()
 {
   Framebuffer map = makeFramebuffer(screenWidth, screenHeight);
-  auto mesh       = loadObj("models/cube.obj");
+  auto mesh       = loadObj("models/utah_teapot.obj");
   if (!mesh)
   {
     std::cerr << "couldn't load model\n";

@@ -10,6 +10,14 @@ struct Transform
     float scale;
 };
 
+struct Camera
+{
+    Vector3 position;
+    float yaw;
+    float pitch;
+    float focal;
+};
+
 std::optional<Vector3> project(Vector3 vertex, float focal, Framebuffer &fb);
 float rotateX_xyz(Vector3 point, float A, float B, float C);
 float rotateY_xyz(Vector3 point, float A, float B, float C);

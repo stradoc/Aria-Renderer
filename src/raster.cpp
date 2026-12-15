@@ -30,6 +30,10 @@ char decideChar(const float brightness)
 
 void fillTriangle(Framebuffer &fb, Vector3 A, Vector3 B, Vector3 C, char ch)
 {
+  float area = edge(A, B, C);
+  if (area == 0.0f)
+    return;
+
   // make a square so we can conduct the edge test
   int minX = static_cast<int>(std::floor(std::min({A.x, B.x, C.x})));
   int maxX = static_cast<int>(std::ceil(std::max({A.x, B.x, C.x})));
@@ -42,21 +46,23 @@ void fillTriangle(Framebuffer &fb, Vector3 A, Vector3 B, Vector3 C, char ch)
   minY = std::clamp(minY, 0, static_cast<int>(fb.chars.height));
   maxY = std::clamp(maxY, 0, static_cast<int>(fb.chars.height));
 
+  float invArea = 1.0f / edge(A, B, C);
   // iterate and do the edge test
   for (int y = minY; y < maxY; y++)
   {
     for (int x = minX; x < maxX; x++)
     {
       Vector3 P {x + 0.5f, y + 0.5f, 0.0f};
-      float e0 = edge(A, B, P);
-      float e1 = edge(B, C, P);
-      float e2 = edge(C, A, P);
+      float wA    = edge(B, C, P) * invArea; // edge A->B
+      float wB    = edge(C, A, P) * invArea; // edge B->C
+      float wC    = edge(A, B, P) * invArea; // edge C->A
+      float depth = wA * A.z + wB * B.z + wC * C.z;
 
-      // DEPTH BUFFER
-      if ((e0 >= 0 && e1 >= 0 && e2 >= 0) || (e0 <= 0 && e1 <= 0 && e2 <= 0))
+      // DEPTH BUFFER LOGIC HERE
+      if ((depth < fb.depth[x, y]) && wA >= 0 && wB >= 0 && wC >= 0)
       {
         fb.chars[x, y] = ch;
-        // DEPTH GOES HERE
+        fb.depth[x, y] = depth;
       }
     }
   }
@@ -109,8 +115,9 @@ void renderMesh(
     if (!pA || !pB || !pC)
       continue;
 
-    if (edge(*pA, *pB, *pC) <= 0)
-      continue;
+    // BACKFACE CULLING
+    //    if (edge(*pA, *pB, *pC) <= 0)
+    //     continue;
 
     fillTriangle(fb, *pA, *pB, *pC, decideChar(brightness));
   }
