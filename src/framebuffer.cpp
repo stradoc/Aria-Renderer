@@ -18,6 +18,7 @@ Framebuffer makeFramebuffer(int width, int height)
 void clearFramebuffer(Framebuffer &fb)
 {
   std::ranges::fill(fb.chars.cells, ' ');
+  std::ranges::fill(fb.depth.cells, std::numeric_limits<float>::infinity());
 }
 
 void pushFramebuffer(const Framebuffer &fb)

@@ -22,8 +22,7 @@ float edge(Vector3 A, Vector3 B, Vector3 P)
 char decideChar(const float brightness)
 {
   // darkest is 0, brightest is 1
-  std::string_view shades = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/"
-                            "tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+  std::string_view shades = " .:-=+*#%@";
   int count               = shades.size();
   int index               = std::lround(brightness * (count - 1));
   return shades[index];
@@ -52,6 +51,8 @@ void fillTriangle(Framebuffer &fb, Vector3 A, Vector3 B, Vector3 C, char ch)
       float e0 = edge(A, B, P);
       float e1 = edge(B, C, P);
       float e2 = edge(C, A, P);
+
+      // DEPTH BUFFER
       if ((e0 >= 0 && e1 >= 0 && e2 >= 0) || (e0 <= 0 && e1 <= 0 && e2 <= 0))
       {
         fb.chars[x, y] = ch;
@@ -96,7 +97,7 @@ void renderMesh(
     Vector3 A        = transformedPoints[face.v0];
     Vector3 B        = transformedPoints[face.v1];
     Vector3 C        = transformedPoints[face.v2];
-    Vector3 N        = normalize(cross(A - B, C - B));
+    Vector3 N        = normalize(cross(C - B, A - B));
 
     // 0.1f is for ambient light, 0.9f scales the rest of it to 0.9
     float brightness = 0.1f + 0.9f * std::clamp(dot(N, light), 0.0f, 1.0f);
