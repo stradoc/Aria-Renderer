@@ -22,6 +22,25 @@ std::optional<Vector3> project(Vector3 vertex, float focal, Framebuffer &fb)
       (fb.chars.height / 2.0f) - (vertex.y / vertex.z * focal), vertex.z};
 }
 
+Vector3 rotateX(Vector3 vertex, float theta)
+{
+  float newX = vertex.x;
+  float newY = vertex.y * cos(theta) + vertex.z * -sin(theta);
+  float newZ = vertex.y * sin(theta) + vertex.z * cos(theta);
+  return Vector3 {newX, newY, newZ};
+}
+
+Vector3 modelToWorld(Vector3 vertex, Transform &transform)
+{
+  // yaw rotation
+  Vector3 result {rotateX(vertex, transform.rotation.x)};
+
+  // pitch rotation
+
+  // transform rotation
+  return result;
+}
+
 float rotateX_xyz(Vector3 point, float A, float B, float C)
 {
   return (
