@@ -38,15 +38,13 @@ Vector3 rotateY(Vector3 vertex, float theta)
   return Vector3 {newX, newY, newZ};
 }
 
-Vector3 modelToWorld(Vector3 vertex, Transform &transform)
+Vector3 modelToWorld(Vector3 vertex, const Transform &transform)
 {
-  // yaw rotation
-  Vector3 result {rotateX(vertex, transform.rotation.x)};
+  // pitch -> yaw -> translate
+  Vector3 result = rotateX(vertex, transform.rotation.x);
+  result         = rotateY(result, transform.rotation.y);
 
-  // pitch rotation
-
-  // transform rotation
-  return result;
+  return result + transform.position;
 }
 
 float rotateX_xyz(Vector3 point, float A, float B, float C)
