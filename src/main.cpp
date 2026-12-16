@@ -10,6 +10,7 @@
 #include <vector>
 
 // project includes
+#include "actions.h"
 #include "camera.h"
 #include "framebuffer.h"
 #include "mesh.h"
@@ -71,6 +72,8 @@ int main()
       {
         running = false;
       }
+      else
+        handleMovementInput(*input, camera, 0.1f);
     }
 
     pushFramebuffer(map);
