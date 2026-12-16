@@ -58,27 +58,6 @@ Vector3 rotateZ(Vector3 vertex, float theta)
   return {newX, newY, newZ};
 }
 
-float rotateX_xyz(Vector3 point, float A, float B, float C)
-{
-  return (
-      point.x * cos(B) * cos(C) +
-      point.y * (sin(A) * sin(B) * cos(C) + cos(A) * sin(C)) +
-      point.z * (sin(A) * sin(C) - cos(A) * sin(B) * cos(C)));
-}
-
-float rotateY_xyz(Vector3 point, float A, float B, float C)
-{
-  return (
-      -point.x * cos(B) * sin(C) +
-      point.y * (cos(A) * cos(C) - sin(A) * sin(B) * sin(C)) +
-      point.z * (cos(A) * sin(B) * sin(C) + sin(A) * cos(C)));
-}
-
-float rotateZ_xyz(Vector3 point, float A, float B)
-{
-  return (
-      point.x * sin(B) - point.y * sin(A) * cos(B) + point.z * cos(A) * cos(B));
-}
 #pragma endregion
 
 Vector3 modelToWorld(Vector3 vertex, const Transform &transform)
