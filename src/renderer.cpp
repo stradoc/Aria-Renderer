@@ -10,6 +10,7 @@ namespace
 {
   constexpr float charAspect = 2.2f;
   constexpr float ambientLight {0.1};
+  constexpr bool backfaceCulling {true};
 } // namespace
 
 // CAMERA
@@ -17,7 +18,7 @@ namespace
 std::optional<Vector3>
 project(Vector3 vertex, const Camera &camera, const Framebuffer &fb)
 {
-  // if the vertex is behind the camera
+  // dont render verts behind the camera
   if (vertex.z < 0.1f)
   {
     return std::nullopt;
@@ -29,6 +30,9 @@ project(Vector3 vertex, const Camera &camera, const Framebuffer &fb)
       (fb.chars.height / 2.0f) - (vertex.y / vertex.z * camera.focal),
       vertex.z};
 }
+
+// ROTATION HELPERS
+#pragma region
 
 Vector3 rotateX(Vector3 vertex, float theta)
 {
@@ -97,6 +101,7 @@ float rotateZ_xyz(Vector3 point, float A, float B)
       point.x * sin(B) - point.y * sin(A) * cos(B) + point.z * cos(A) * cos(B));
 }
 #pragma endregion
+#pragma endregion
 
 // FRAMEBUFFER
 #pragma region
@@ -121,18 +126,6 @@ void clearFramebuffer(Framebuffer &fb)
 
 // RASTERIZER
 #pragma region
-
-// cross product
-// A -> starting point for both vectors
-// B -> first endpoint
-// P -> second endpoint
-float edge(Vector3 A, Vector3 B, Vector3 P)
-{
-  // ignore Zs
-  Vector2 ab {(B.x - A.x), (B.y - A.y)};
-  Vector2 ap {(P.x - A.x), (P.y - A.y)};
-  return (ab.x * ap.y) - (ab.y * ap.x);
-}
 
 char decideChar(const float brightness)
 {
@@ -226,7 +219,7 @@ void renderMesh(
       continue;
 
     // BACKFACE CULLING
-    if (edge(*pA, *pB, *pC) <= 0)
+    if ((edge(*pA, *pB, *pC) <= 0) && backfaceCulling)
       continue;
 
     fillTriangle(fb, *pA, *pB, *pC, decideChar(brightness));

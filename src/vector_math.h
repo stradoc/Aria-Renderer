@@ -59,3 +59,15 @@ inline Vector3 normalize(Vector3 A)
   result.z        = A.z / magnitude;
   return result;
 }
+
+// cross product
+// A -> starting point for both vectors
+// B -> first endpoint
+// P -> second endpoint
+inline float edge(Vector3 A, Vector3 B, Vector3 P)
+{
+  // ignore Zs
+  Vector2 ab {(B.x - A.x), (B.y - A.y)};
+  Vector2 ap {(P.x - A.x), (P.y - A.y)};
+  return (ab.x * ap.y) - (ab.y * ap.x);
+}
