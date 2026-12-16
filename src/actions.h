@@ -1,5 +1,5 @@
 #pragma once
-#include "camera.h"
+#include "raster.h"
 #include "vector_math.h"
 
 void handleMovementInput(char c, Camera &cam, float increment);

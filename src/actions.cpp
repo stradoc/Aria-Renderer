@@ -1,5 +1,5 @@
 #include "actions.h"
-#include "camera.h"
+#include "raster.h"
 #include <cctype>
 
 void handleMovementInput(char c, Camera &cam, float speed)

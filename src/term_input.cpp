@@ -1,4 +1,5 @@
 #include "term_input.h"
+#include "raster.h"
 #include <iostream>
 #include <termios.h>
 #include <unistd.h>
@@ -34,4 +35,20 @@ std::optional<char> readInput()
     return c;
   }
   return std::nullopt;
+}
+
+void pushFramebuffer(const Framebuffer &fb)
+{
+  // render the frame
+  std::string frame = "\x1b[H";
+  for (int y {}; y < fb.chars.height; y++)
+  {
+    for (int x {}; x < fb.chars.width; x++)
+    {
+      frame += fb.chars[x, y];
+    }
+    frame += '\n';
+  }
+  // output it
+  std::cout << frame << std::flush;
 }

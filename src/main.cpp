@@ -9,8 +9,6 @@
 
 // project includes
 #include "actions.h"
-#include "camera.h"
-#include "framebuffer.h"
 #include "mesh.h"
 #include "raster.h"
 #include "term_input.h"
