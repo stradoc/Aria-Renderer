@@ -58,27 +58,6 @@ Vector3 rotateZ(Vector3 vertex, float theta)
   return {newX, newY, newZ};
 }
 
-Vector3 modelToWorld(Vector3 vertex, const Transform &transform)
-{
-  // roll -> pitch -> yaw -> translate
-  Vector3 result = rotateZ(vertex, transform.rotation.z);
-  result         = rotateX(result, transform.rotation.x);
-  result         = rotateY(result, transform.rotation.y);
-
-  return result + transform.position;
-}
-
-Vector3 worldToView(Vector3 vertex, const Camera &camera)
-{
-  // translate -> yaw -> pitch -> roll
-  Vector3 result {vertex - camera.position};
-  result = rotateY(result, -camera.yaw);
-  result = rotateX(result, -camera.pitch);
-  result = rotateZ(result, -camera.roll);
-
-  return result;
-}
-
 float rotateX_xyz(Vector3 point, float A, float B, float C)
 {
   return (
@@ -101,6 +80,28 @@ float rotateZ_xyz(Vector3 point, float A, float B)
       point.x * sin(B) - point.y * sin(A) * cos(B) + point.z * cos(A) * cos(B));
 }
 #pragma endregion
+
+Vector3 modelToWorld(Vector3 vertex, const Transform &transform)
+{
+  // roll -> pitch -> yaw -> translate
+  Vector3 result = rotateZ(vertex, transform.rotation.z);
+  result         = rotateX(result, transform.rotation.x);
+  result         = rotateY(result, transform.rotation.y);
+
+  return result + transform.position;
+}
+
+Vector3 worldToView(Vector3 vertex, const Camera &camera)
+{
+  // translate -> yaw -> pitch -> roll
+  Vector3 result {vertex - camera.position};
+  result = rotateY(result, -camera.yaw);
+  result = rotateX(result, -camera.pitch);
+  result = rotateZ(result, -camera.roll);
+
+  return result;
+}
+
 #pragma endregion
 
 // FRAMEBUFFER
