@@ -41,10 +41,19 @@ Vector3 rotateY(Vector3 vertex, float theta)
   return Vector3 {newX, newY, newZ};
 }
 
+Vector3 rotateZ(Vector3 vertex, float theta)
+{
+  float newX = vertex.x * cos(theta) - vertex.y * sin(theta);
+  float newY = vertex.x * sin(theta) + vertex.y * cos(theta);
+  float newZ = vertex.z;
+  return {newX, newY, newZ};
+}
+
 Vector3 modelToWorld(Vector3 vertex, const Transform &transform)
 {
-  // pitch -> yaw -> translate
-  Vector3 result = rotateX(vertex, transform.rotation.x);
+  // roll -> pitch -> yaw -> translate
+  Vector3 result = rotateZ(vertex, transform.rotation.z);
+  result         = rotateX(result, transform.rotation.x);
   result         = rotateY(result, transform.rotation.y);
 
   return result + transform.position;
@@ -52,10 +61,11 @@ Vector3 modelToWorld(Vector3 vertex, const Transform &transform)
 
 Vector3 worldToView(Vector3 vertex, const Camera &camera)
 {
-  // translate -> yaw -> pitch
+  // translate -> yaw -> pitch -> roll
   Vector3 result {vertex - camera.position};
   result = rotateY(result, -camera.yaw);
   result = rotateX(result, -camera.pitch);
+  result = rotateZ(result, -camera.roll);
 
   return result;
 }

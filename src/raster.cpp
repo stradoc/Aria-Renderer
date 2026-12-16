@@ -7,6 +7,11 @@
 #include <cmath>
 #include <string_view>
 
+namespace
+{
+  float ambientLight {0.1};
+}
+
 // cross product
 // A -> starting point for both vectors
 // B -> first endpoint
@@ -47,6 +52,7 @@ void fillTriangle(Framebuffer &fb, Vector3 A, Vector3 B, Vector3 C, char ch)
   maxY = std::clamp(maxY, 0, static_cast<int>(fb.chars.height));
 
   float invArea = 1.0f / edge(A, B, C);
+
   // iterate and do the edge test
   for (int y = minY; y < maxY; y++)
   {
@@ -78,23 +84,15 @@ void renderMesh(
 
   for (size_t i = 0; i < mesh.verticies.size(); i++)
   {
-    // copy and transform logic
-    Vector3 v = mesh.verticies[i];
+    // model space -> world space
+    Vector3 world = modelToWorld(mesh.verticies[i], transform);
 
-    // shorter name for readability
-    const Vector3 &r = transform.rotation;
-
-    // do it all at once, cause the calculations rely on the previous
-    float newX = rotateX_xyz(v, r.x, r.y, r.z);
-    float newY = rotateY_xyz(v, r.x, r.y, r.z);
-    float newZ = rotateZ_xyz(v, r.x, r.y);
-
-    v = {newX, newY, newZ};
-    v = v + transform.position;
+    // world space -> view space
+    Vector3 view = worldToView(world, camera);
 
     // storing logic
-    transformedPoints[i] = v;
-    projectedPoints[i]   = project(v, camera, fb);
+    transformedPoints[i] = world;
+    projectedPoints[i]   = project(view, camera, fb);
   }
 
   // read faces and rasterize
@@ -107,7 +105,8 @@ void renderMesh(
     Vector3 N        = normalize(cross(C - B, A - B));
 
     // 0.1f is for ambient light, 0.9f scales the rest of it to 0.9
-    float brightness = 0.1f + 0.9f * std::clamp(dot(N, light), 0.0f, 1.0f);
+    float brightness = ambientLight + (1 - ambientLight) *
+                                          std::clamp(dot(N, light), 0.0f, 1.0f);
 
     auto pA = projectedPoints[face.v0];
     auto pB = projectedPoints[face.v1];

@@ -15,6 +15,7 @@ struct Camera
     Vector3 position;
     float yaw;
     float pitch;
+    float roll;
     float focal;
 };
 
