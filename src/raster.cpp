@@ -53,9 +53,9 @@ void fillTriangle(Framebuffer &fb, Vector3 A, Vector3 B, Vector3 C, char ch)
     for (int x = minX; x < maxX; x++)
     {
       Vector3 P {x + 0.5f, y + 0.5f, 0.0f};
-      float wA    = edge(B, C, P) * invArea; // edge A->B
-      float wB    = edge(C, A, P) * invArea; // edge B->C
-      float wC    = edge(A, B, P) * invArea; // edge C->A
+      float wA    = edge(B, C, P) * invArea; // opposite of A
+      float wB    = edge(C, A, P) * invArea; // opposite of B
+      float wC    = edge(A, B, P) * invArea; // opposite of C
       float depth = wA * A.z + wB * B.z + wC * C.z;
 
       // DEPTH BUFFER LOGIC HERE
@@ -69,8 +69,8 @@ void fillTriangle(Framebuffer &fb, Vector3 A, Vector3 B, Vector3 C, char ch)
 }
 
 void renderMesh(
-    const Mesh &mesh, const Vector3 &light, float focal, Framebuffer &fb,
-    Transform transform)
+    const Mesh &mesh, const Vector3 &light, const Camera &camera,
+    Framebuffer &fb, const Transform transform)
 {
   // store the projected and transformed points, cause rasterizer uses projected
   std::vector<std::optional<Vector3>> projectedPoints(mesh.verticies.size());
@@ -80,6 +80,7 @@ void renderMesh(
   {
     // copy and transform logic
     Vector3 v = mesh.verticies[i];
+
     // shorter name for readability
     const Vector3 &r = transform.rotation;
 
@@ -93,7 +94,7 @@ void renderMesh(
 
     // storing logic
     transformedPoints[i] = v;
-    projectedPoints[i]   = project(v, focal, fb);
+    projectedPoints[i]   = project(v, camera, fb);
   }
 
   // read faces and rasterize
@@ -116,8 +117,8 @@ void renderMesh(
       continue;
 
     // BACKFACE CULLING
-    //    if (edge(*pA, *pB, *pC) <= 0)
-    //     continue;
+    if (edge(*pA, *pB, *pC) <= 0)
+      continue;
 
     fillTriangle(fb, *pA, *pB, *pC, decideChar(brightness));
   }

@@ -20,14 +20,21 @@
 // global vars
 constexpr int screenWidth  = 240;
 constexpr int screenHeight = 120;
-constexpr int focal        = 100;
 
 // lighting and position
 Vector3 sunDirection = normalize({1, 0, -1});
-Transform transform  = {
-    0,
-    0,
-    10,
+
+Transform transform = {
+    .position {0, 0, 10},
+    .rotation {0, 0, 0},
+    .scale = 1,
+};
+
+Camera camera = {
+    .position {5, 0, 0},
+    .yaw   = 0,
+    .pitch = 0,
+    .focal = 100,
 };
 
 int main()
@@ -55,7 +62,7 @@ int main()
     transform.rotation.z += 0.02f;
 
     clearFramebuffer(map);
-    renderMesh(*mesh, sunDirection, focal, map, transform);
+    renderMesh(*mesh, sunDirection, camera, map, transform);
 
     if (auto input = readInput())
     {

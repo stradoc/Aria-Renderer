@@ -9,7 +9,8 @@ namespace
   constexpr float charAspect = 2.2f;
 }
 
-std::optional<Vector3> project(Vector3 vertex, float focal, Framebuffer &fb)
+std::optional<Vector3>
+project(Vector3 vertex, const Camera &camera, const Framebuffer &fb)
 {
   // if the vertex is behind the camera
   if (vertex.z < 0.1f)
@@ -18,8 +19,10 @@ std::optional<Vector3> project(Vector3 vertex, float focal, Framebuffer &fb)
   }
 
   return Vector3 {
-      (fb.chars.width / 2.0f) + (vertex.x / vertex.z * focal) * charAspect,
-      (fb.chars.height / 2.0f) - (vertex.y / vertex.z * focal), vertex.z};
+      (fb.chars.width / 2.0f) +
+          (vertex.x / vertex.z * camera.focal) * charAspect,
+      (fb.chars.height / 2.0f) - (vertex.y / vertex.z * camera.focal),
+      vertex.z};
 }
 
 Vector3 rotateX(Vector3 vertex, float theta)
@@ -68,7 +71,7 @@ float rotateX_xyz(Vector3 point, float A, float B, float C)
 float rotateY_xyz(Vector3 point, float A, float B, float C)
 {
   return (
-      -point.x * cos(B) * sin(C) + // SIN(C) SHOULD BE SECOND
+      -point.x * cos(B) * sin(C) +
       point.y * (cos(A) * cos(C) - sin(A) * sin(B) * sin(C)) +
       point.z * (cos(A) * sin(B) * sin(C) + sin(A) * cos(C)));
 }
