@@ -47,6 +47,16 @@ Vector3 modelToWorld(Vector3 vertex, const Transform &transform)
   return result + transform.position;
 }
 
+Vector3 worldToView(Vector3 vertex, const Camera &camera)
+{
+  // translate -> yaw -> pitch
+  Vector3 result {vertex - camera.position};
+  result = rotateY(result, -camera.yaw);
+  result = rotateX(result, -camera.pitch);
+
+  return result;
+}
+
 float rotateX_xyz(Vector3 point, float A, float B, float C)
 {
   return (
