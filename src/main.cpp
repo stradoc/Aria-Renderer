@@ -3,11 +3,9 @@
 // afterwards: SDL3 refactor & cleanup
 
 #include <chrono>
-#include <cmath>
 #include <cstdlib>
 #include <iostream>
 #include <thread>
-#include <vector>
 
 // project includes
 #include "actions.h"
