@@ -1,5 +1,5 @@
-#include "term_input.h"
-#include "raster.h"
+#include "platform.h"
+#include "renderer.h"
 #include <iostream>
 #include <termios.h>
 #include <unistd.h>

@@ -1,5 +1,5 @@
 #pragma once
-#include "raster.h"
+#include "renderer.h"
 #include <optional>
 
 void enableRawMode();

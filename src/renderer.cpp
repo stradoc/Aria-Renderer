@@ -1,10 +1,11 @@
-#include "raster.h"
+#include "renderer.h"
 #include "mesh.h"
 #include "vector_math.h"
 #include <algorithm>
 #include <cmath>
 #include <string_view>
 
+// file globals
 namespace
 {
   constexpr float charAspect = 2.2f;
