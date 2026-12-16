@@ -30,6 +30,14 @@ Vector3 rotateX(Vector3 vertex, float theta)
   return Vector3 {newX, newY, newZ};
 }
 
+Vector3 rotateY(Vector3 vertex, float theta)
+{
+  float newX = vertex.x * cos(theta) + vertex.z * sin(theta);
+  float newY = vertex.y;
+  float newZ = vertex.x * -sin(theta) + vertex.z * cos(theta);
+  return Vector3 {newX, newY, newZ};
+}
+
 Vector3 modelToWorld(Vector3 vertex, Transform &transform)
 {
   // yaw rotation
